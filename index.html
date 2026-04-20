@@ -1,0 +1,1180 @@
+<html lang="it"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casa Nostra – Lavori Zona Comune</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&amp;family=Lato:wght@300;400;700&amp;display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde:     #4a7c59;
+    --verde-ch:  #6aaa7a;
+    --terra:     #c0622a;
+    --terra-ch:  #e07a45;
+    --crema:     #faf6ef;
+    --crema-sc:  #f0e9da;
+    --marrone:   #5c3d1e;
+    --grigio:    #6b7280;
+    --luce:      #ffffff;
+    --ombra:     rgba(92,61,30,0.12);
+    --raggio:    14px;
+    --fabio-col: #2e6ea6;
+    --luca-col:  #c0622a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--crema);
+    font-family: 'Lato', Georgia, serif;
+    color: var(--marrone);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--verde);
+    padding: 18px 24px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 3px 10px var(--ombra);
+    position: sticky; top: 0; z-index: 100;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    color: #fff;
+    font-size: 1.5rem;
+    line-height: 1.2;
+  }
+  header h1 span { font-size: 0.85rem; display:block; font-weight:300; opacity:.85; font-family:'Lato',sans-serif; }
+  #badge-utente {
+    background: rgba(255,255,255,0.2);
+    border: 2px solid rgba(255,255,255,0.5);
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s;
+    white-space: nowrap;
+  }
+  #badge-utente:hover { background: rgba(255,255,255,0.35); }
+
+  /* ── SELEZIONE UTENTE ── */
+  #overlay-utente {
+    position: fixed; inset: 0;
+    background: rgba(74,124,89,0.97);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 9999;
+  }
+  .scheda-login {
+    background: var(--crema);
+    border-radius: 24px;
+    padding: 44px 36px;
+    max-width: 380px; width: 90%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  .scheda-login h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    color: var(--verde);
+    margin-bottom: 8px;
+  }
+  .scheda-login p { color: var(--grigio); font-size: 1.05rem; margin-bottom: 30px; }
+  .btn-utente {
+    display: block; width: 100%;
+    padding: 20px;
+    border: none; border-radius: var(--raggio);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-bottom: 14px;
+    transition: transform .15s, box-shadow .15s;
+    letter-spacing: .5px;
+  }
+  .btn-utente:hover { transform: translateY(-2px); box-shadow: 0 8px 20px var(--ombra); }
+  .btn-fabio { background: var(--fabio-col); color: #fff; }
+  .btn-luca  { background: var(--luca-col);  color: #fff; }
+
+  /* ── MAIN LAYOUT ── */
+  main { max-width: 900px; margin: 0 auto; padding: 24px 16px 60px; }
+
+  /* ── TABS ── */
+  .tabs { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
+  .tab-btn {
+    padding: 11px 20px;
+    border: 2px solid var(--verde);
+    background: transparent;
+    color: var(--verde);
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .tab-btn.active, .tab-btn:hover {
+    background: var(--verde); color: #fff;
+  }
+
+  /* ── SEZIONE ATTIVITÀ ── */
+  .card-attivita {
+    background: var(--luce);
+    border-radius: var(--raggio);
+    box-shadow: 0 3px 12px var(--ombra);
+    margin-bottom: 16px;
+    overflow: hidden;
+    transition: box-shadow .2s;
+  }
+  .card-attivita:hover { box-shadow: 0 6px 20px var(--ombra); }
+  .card-header {
+    display: flex;
+    align-items: center;
+    padding: 18px 20px;
+    gap: 14px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .card-icona { font-size: 1.8rem; flex-shrink: 0; }
+  .card-nome {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    flex: 1;
+  }
+  .badge-freq {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+  }
+  .freq-giornaliera   { background: #fde68a; color: #92400e; }
+  .freq-settimanale   { background: #bbf7d0; color: #14532d; }
+  .freq-mensile       { background: #bfdbfe; color: #1e40af; }
+  .freq-1-anno        { background: #e9d5ff; color: #6b21a8; }
+  .freq-2-anno        { background: #fecaca; color: #991b1b; }
+
+  .badge-owner {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #fff;
+  }
+  .owner-fabio { background: var(--fabio-col); }
+  .owner-luca  { background: var(--luca-col);  }
+  .owner-nessuno { background: var(--grigio); }
+
+  .card-chevron { font-size: 1.2rem; color: var(--grigio); flex-shrink: 0; transition: transform .3s; }
+  .card-attivita.aperta .card-chevron { transform: rotate(180deg); }
+
+  .card-body {
+    border-top: 1px solid var(--crema-sc);
+    padding: 0 20px;
+    max-height: 0; overflow: hidden;
+    transition: max-height .35s ease, padding .35s;
+  }
+  .card-attivita.aperta .card-body {
+    max-height: 600px;
+    padding: 18px 20px 20px;
+  }
+
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+  @media(max-width:500px){ .info-grid { grid-template-columns: 1fr; } }
+  .info-box { background: var(--crema); border-radius: 10px; padding: 12px 14px; }
+  .info-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing:.6px; color: var(--grigio); margin-bottom: 4px; }
+  .info-val { font-size: 1rem; color: var(--marrone); font-weight: 700; }
+
+  .btn-azione {
+    padding: 13px 22px;
+    border: none; border-radius: 10px;
+    font-size: 1rem; font-weight: 700;
+    cursor: pointer; transition: all .15s;
+    margin-right: 8px; margin-top: 4px;
+  }
+  .btn-fatto  { background: var(--verde);   color: #fff; }
+  .btn-fatto:hover  { background: var(--verde-ch); }
+  .btn-modifica { background: var(--crema-sc); color: var(--marrone); border: 2px solid var(--crema-sc); }
+  .btn-modifica:hover { border-color: var(--verde); }
+
+  /* ── FORM MODIFICA ── */
+  .form-modifica {
+    background: var(--crema);
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 14px;
+    display: none;
+  }
+  .form-modifica.visibile { display: block; }
+  .form-row { margin-bottom: 12px; }
+  .form-row label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 5px; color: var(--grigio); text-transform: uppercase; letter-spacing:.4px; }
+  .form-row select, .form-row input, .form-row textarea {
+    width: 100%; padding: 11px 14px;
+    border: 2px solid #d1cbc2; border-radius: 8px;
+    font-size: 1rem; font-family: 'Lato', sans-serif;
+    background: #fff; color: var(--marrone);
+    outline: none; transition: border-color .2s;
+  }
+  .form-row select:focus, .form-row input:focus, .form-row textarea:focus { border-color: var(--verde); }
+  .form-row textarea { resize: vertical; min-height: 70px; }
+  .btn-salva { background: var(--terra); color: #fff; }
+  .btn-salva:hover { background: var(--terra-ch); }
+  .btn-annulla-m { background: transparent; color: var(--grigio); border: 2px solid #d1cbc2; }
+
+  /* ── CALENDARIO ── */
+  .calendario-mese {
+    background: var(--luce);
+    border-radius: var(--raggio);
+    box-shadow: 0 3px 12px var(--ombra);
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .cal-header {
+    background: var(--verde);
+    color: #fff;
+    padding: 14px 20px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .cal-header h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; }
+  .cal-nav { background: rgba(255,255,255,0.25); border: none; color: #fff; width: 36px; height: 36px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; transition: background .2s; }
+  .cal-nav:hover { background: rgba(255,255,255,0.4); }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+  .cal-dow { text-align: center; padding: 10px 4px; font-size: 0.78rem; font-weight: 700; color: var(--grigio); text-transform: uppercase; }
+  .cal-day {
+    min-height: 70px;
+    border: 1px solid var(--crema-sc);
+    padding: 6px;
+    font-size: 0.85rem;
+    vertical-align: top;
+    position: relative;
+  }
+  .cal-day.fuori-mese { background: var(--crema); }
+  .cal-day.oggi { background: #e8f5ee; }
+  .cal-num { font-weight: 700; font-size: 0.9rem; }
+  .cal-task-tag {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    border-radius: 4px;
+    padding: 2px 5px;
+    margin-top: 3px;
+    line-height: 1.3;
+    color: #fff;
+  }
+  @media(max-width:600px){
+    .cal-day { min-height: 50px; }
+    .cal-task-tag { font-size: 0.62rem; padding: 1px 3px; }
+  }
+
+  /* ── STORICO ── */
+  .voce-log {
+    background: var(--luce);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 8px var(--ombra);
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .log-icona { font-size: 1.4rem; flex-shrink: 0; }
+  .log-testo { flex: 1; font-size: 0.95rem; line-height: 1.5; }
+  .log-utente {
+    display: inline-block;
+    font-weight: 700;
+    padding: 1px 8px; border-radius: 10px; color: #fff; font-size: 0.8rem;
+    margin-right: 5px;
+  }
+  .log-data { color: var(--grigio); font-size: 0.8rem; margin-top: 2px; }
+
+  /* ── ESPORTA ── */
+  .sezione-esporta {
+    background: var(--luce);
+    border-radius: var(--raggio);
+    padding: 28px;
+    box-shadow: 0 3px 12px var(--ombra);
+    text-align: center;
+  }
+  .sezione-esporta h2 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 10px; }
+  .sezione-esporta p { color: var(--grigio); margin-bottom: 22px; font-size: 1rem; line-height: 1.6; }
+  .btn-esporta {
+    display: inline-block;
+    background: var(--terra);
+    color: #fff;
+    padding: 16px 32px;
+    border: none;
+    border-radius: var(--raggio);
+    font-size: 1.15rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s, transform .15s;
+  }
+  .btn-esporta:hover { background: var(--terra-ch); transform: translateY(-2px); }
+
+  /* ── TITOLI SEZIONE ── */
+  .titolo-sezione {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--verde);
+    margin-bottom: 18px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--crema-sc);
+  }
+
+  .empty-state { text-align: center; color: var(--grigio); padding: 40px; font-size: 1rem; }
+</style>
+</head>
+<body>
+
+<!-- OVERLAY SELEZIONE UTENTE -->
+<div id="overlay-utente" style="display: none;">
+  <div class="scheda-login">
+    <div style="font-size:3rem;margin-bottom:10px">🌿</div>
+    <h2>Casa Nostra</h2>
+    <p>Chi sei? Scegli il tuo nome per tracciare le modifiche.</p>
+    <button class="btn-utente btn-fabio" onclick="selezionaUtente('Fabio')">👤 Fabio</button>
+    <button class="btn-utente btn-luca" onclick="selezionaUtente('Luca')">👤 Luca</button>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <h1>🌿 Casa Nostra <span>Gestione Zona Comune</span></h1>
+  <button id="badge-utente" onclick="cambiUtente()" style="background: rgba(46, 110, 166, 0.5);">👤 Fabio</button>
+</header>
+
+<main>
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab-btn" onclick="mostraTab('attivita', this)">📋 Attività</button>
+    <button class="tab-btn" onclick="mostraTab('calendario', this)">📅 Calendario</button>
+    <button class="tab-btn" onclick="mostraTab('storico', this)">📜 Storico</button>
+    <button class="tab-btn active" onclick="mostraTab('condividi', this)">📤 Condividi</button>
+  </div>
+
+  <!-- TAB ATTIVITÀ -->
+  <div id="tab-attivita" style="display: none;">
+    <h2 class="titolo-sezione">📋 Le Attività</h2>
+    <div id="lista-attivita"><div class="card-attivita" id="card-1">
+      <div class="card-header" onclick="toggleCard(1)">
+        <span class="card-icona">🌿</span>
+        <span class="card-nome">Taglio erba zona comune</span>
+        <span class="badge-freq freq-settimanale">Settimanale</span>
+        <span class="badge-owner owner-fabio">Fabio</span>
+        <span class="card-chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="info-grid">
+          <div class="info-box">
+            <div class="info-label">Ultima volta</div>
+            <div class="info-val">Mai</div>
+          </div>
+          <div class="info-box" style="">
+            <div class="info-label">Prossima scadenza</div>
+            <div class="info-val" style="">25/04/2026 </div>
+          </div>
+        </div>
+        
+        <button class="btn-azione btn-fatto" onclick="segnaFatto(1)">✅ Ho fatto!</button>
+        <button class="btn-azione btn-modifica" onclick="toggleForm(1)">✏️ Modifica</button>
+        <div class="form-modifica" id="form-1">
+          <div class="form-row">
+            <label>Assegna a</label>
+            <select id="sel-owner-1">
+              <option value="">— nessuno —</option>
+              <option value="Fabio" selected="">Fabio</option>
+              <option value="Luca">Luca</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>Frequenza</label>
+            <select id="sel-freq-1">
+              <option value="giornaliera">Giornaliera</option><option value="settimanale" selected="">Settimanale</option><option value="mensile">1× al mese</option><option value="1-anno">1× l'anno</option><option value="2-anno">2× l'anno</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>Prossima scadenza (manuale)</label>
+            <input type="date" id="inp-prossima-1" value="2026-04-25">
+          </div>
+          <div class="form-row">
+            <label>Note</label>
+            <textarea id="inp-note-1"></textarea>
+          </div>
+          <button class="btn-azione btn-salva" onclick="salvaModifica(1)">💾 Salva</button>
+          <button class="btn-azione btn-annulla-m" onclick="toggleForm(1)">Annulla</button>
+        </div>
+      </div>
+    </div><div class="card-attivita" id="card-2">
+      <div class="card-header" onclick="toggleCard(2)">
+        <span class="card-icona">✂️</span>
+        <span class="card-nome">Potatura siepe zona comune</span>
+        <span class="badge-freq freq-2-anno">2× l'anno</span>
+        <span class="badge-owner owner-nessuno">—</span>
+        <span class="card-chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="info-grid">
+          <div class="info-box">
+            <div class="info-label">Ultima volta</div>
+            <div class="info-val">Mai</div>
+          </div>
+          <div class="info-box" style="">
+            <div class="info-label">Prossima scadenza</div>
+            <div class="info-val" style="">— </div>
+          </div>
+        </div>
+        
+        <button class="btn-azione btn-fatto" onclick="segnaFatto(2)">✅ Ho fatto!</button>
+        <button class="btn-azione btn-modifica" onclick="toggleForm(2)">✏️ Modifica</button>
+        <div class="form-modifica" id="form-2">
+          <div class="form-row">
+            <label>Assegna a</label>
+            <select id="sel-owner-2">
+              <option value="">— nessuno —</option>
+              <option value="Fabio">Fabio</option>
+              <option value="Luca">Luca</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>Frequenza</label>
+            <select id="sel-freq-2">
+              <option value="giornaliera">Giornaliera</option><option value="settimanale">Settimanale</option><option value="mensile">1× al mese</option><option value="1-anno">1× l'anno</option><option value="2-anno" selected="">2× l'anno</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>Prossima scadenza (manuale)</label>
+            <input type="date" id="inp-prossima-2" value="">
+          </div>
+          <div class="form-row">
+            <label>Note</label>
+            <textarea id="inp-note-2"></textarea>
+          </div>
+          <button class="btn-azione btn-salva" onclick="salvaModifica(2)">💾 Salva</button>
+          <button class="btn-azione btn-annulla-m" onclick="toggleForm(2)">Annulla</button>
+        </div>
+      </div>
+    </div><div class="card-attivita" id="card-3">
+      <div class="card-header" onclick="toggleCard(3)">
+        <span class="card-icona">🧹</span>
+        <span class="card-nome">Pulizia vialetto</span>
+        <span class="badge-freq freq-settimanale">Settimanale</span>
+        <span class="badge-owner owner-fabio">Fabio</span>
+        <span class="card-chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="info-grid">
+          <div class="info-box">
+            <div class="info-label">Ultima volta</div>
+            <div class="info-val">Mai</div>
+          </div>
+          <div class="info-box" style="">
+            <div class="info-label">Prossima scadenza</div>
+            <div class="info-val" style="">25/04/2026 </div>
+          </div>
+        </div>
+        
+        <button class="btn-azione btn-fatto" onclick="segnaFatto(3)">✅ Ho fatto!</button>
+        <button class="btn-azione btn-modifica" onclick="toggleForm(3)">✏️ Modifica</button>
+        <div class="form-modifica" id="form-3">
+          <div class="form-row">
+            <label>Assegna a</label>
+            <select id="sel-owner-3">
+              <option value="">— nessuno —</option>
+              <option value="Fabio" selected="">Fabio</option>
+              <option value="Luca">Luca</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>Frequenza</label>
+            <select id="sel-freq-3">
+              <option value="giornaliera">Giornaliera</option><option value="settimanale" selected="">Settimanale</option><option value="mensile">1× al mese</option><option value="1-anno">1× l'anno</option><option value="2-anno">2× l'anno</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>Prossima scadenza (manuale)</label>
+            <input type="date" id="inp-prossima-3" value="2026-04-25">
+          </div>
+          <div class="form-row">
+            <label>Note</label>
+            <textarea id="inp-note-3"></textarea>
+          </div>
+          <button class="btn-azione btn-salva" onclick="salvaModifica(3)">💾 Salva</button>
+          <button class="btn-azione btn-annulla-m" onclick="toggleForm(3)">Annulla</button>
+        </div>
+      </div>
+    </div><div class="card-attivita" id="card-4">
+      <div class="card-header" onclick="toggleCard(4)">
+        <span class="card-icona">🚪</span>
+        <span class="card-nome">Pulizia zona esterna davanti ringhiera</span>
+        <span class="badge-freq freq-settimanale">Settimanale</span>
+        <span class="badge-owner owner-fabio">Fabio</span>
+        <span class="card-chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="info-grid">
+          <div class="info-box">
+            <div class="info-label">Ultima volta</div>
+            <div class="info-val">Mai</div>
+          </div>
+          <div class="info-box" style="">
+            <div class="info-label">Prossima scadenza</div>
+            <div class="info-val" style="">25/04/2026 </div>
+          </div>
+        </div>
+        
+        <button class="btn-azione btn-fatto" onclick="segnaFatto(4)">✅ Ho fatto!</button>
+        <button class="btn-azione btn-modifica" onclick="toggleForm(4)">✏️ Modifica</button>
+        <div class="form-modifica" id="form-4">
+          <div class="form-row">
+            <label>Assegna a</label>
+            <select id="sel-owner-4">
+              <option value="">— nessuno —</option>
+              <option value="Fabio" selected="">Fabio</option>
+              <option value="Luca">Luca</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>Frequenza</label>
+            <select id="sel-freq-4">
+              <option value="giornaliera">Giornaliera</option><option value="settimanale" selected="">Settimanale</option><option value="mensile">1× al mese</option><option value="1-anno">1× l'anno</option><option value="2-anno">2× l'anno</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>Prossima scadenza (manuale)</label>
+            <input type="date" id="inp-prossima-4" value="2026-04-25">
+          </div>
+          <div class="form-row">
+            <label>Note</label>
+            <textarea id="inp-note-4"></textarea>
+          </div>
+          <button class="btn-azione btn-salva" onclick="salvaModifica(4)">💾 Salva</button>
+          <button class="btn-azione btn-annulla-m" onclick="toggleForm(4)">Annulla</button>
+        </div>
+      </div>
+    </div><div class="card-attivita" id="card-5">
+      <div class="card-header" onclick="toggleCard(5)">
+        <span class="card-icona">🌳</span>
+        <span class="card-nome">Potatura piante zona comune</span>
+        <span class="badge-freq freq-1-anno">1× l'anno</span>
+        <span class="badge-owner owner-nessuno">—</span>
+        <span class="card-chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="info-grid">
+          <div class="info-box">
+            <div class="info-label">Ultima volta</div>
+            <div class="info-val">Mai</div>
+          </div>
+          <div class="info-box" style="">
+            <div class="info-label">Prossima scadenza</div>
+            <div class="info-val" style="">— </div>
+          </div>
+        </div>
+        
+        <button class="btn-azione btn-fatto" onclick="segnaFatto(5)">✅ Ho fatto!</button>
+        <button class="btn-azione btn-modifica" onclick="toggleForm(5)">✏️ Modifica</button>
+        <div class="form-modifica" id="form-5">
+          <div class="form-row">
+            <label>Assegna a</label>
+            <select id="sel-owner-5">
+              <option value="">— nessuno —</option>
+              <option value="Fabio">Fabio</option>
+              <option value="Luca">Luca</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>Frequenza</label>
+            <select id="sel-freq-5">
+              <option value="giornaliera">Giornaliera</option><option value="settimanale">Settimanale</option><option value="mensile">1× al mese</option><option value="1-anno" selected="">1× l'anno</option><option value="2-anno">2× l'anno</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>Prossima scadenza (manuale)</label>
+            <input type="date" id="inp-prossima-5" value="">
+          </div>
+          <div class="form-row">
+            <label>Note</label>
+            <textarea id="inp-note-5"></textarea>
+          </div>
+          <button class="btn-azione btn-salva" onclick="salvaModifica(5)">💾 Salva</button>
+          <button class="btn-azione btn-annulla-m" onclick="toggleForm(5)">Annulla</button>
+        </div>
+      </div>
+    </div><div class="card-attivita" id="card-6">
+      <div class="card-header" onclick="toggleCard(6)">
+        <span class="card-icona">💧</span>
+        <span class="card-nome">Innaffiatura zona comune</span>
+        <span class="badge-freq freq-giornaliera">Giornaliera</span>
+        <span class="badge-owner owner-nessuno">—</span>
+        <span class="card-chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="info-grid">
+          <div class="info-box">
+            <div class="info-label">Ultima volta</div>
+            <div class="info-val">Mai</div>
+          </div>
+          <div class="info-box" style="">
+            <div class="info-label">Prossima scadenza</div>
+            <div class="info-val" style="">— </div>
+          </div>
+        </div>
+        
+        <button class="btn-azione btn-fatto" onclick="segnaFatto(6)">✅ Ho fatto!</button>
+        <button class="btn-azione btn-modifica" onclick="toggleForm(6)">✏️ Modifica</button>
+        <div class="form-modifica" id="form-6">
+          <div class="form-row">
+            <label>Assegna a</label>
+            <select id="sel-owner-6">
+              <option value="">— nessuno —</option>
+              <option value="Fabio">Fabio</option>
+              <option value="Luca">Luca</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>Frequenza</label>
+            <select id="sel-freq-6">
+              <option value="giornaliera" selected="">Giornaliera</option><option value="settimanale">Settimanale</option><option value="mensile">1× al mese</option><option value="1-anno">1× l'anno</option><option value="2-anno">2× l'anno</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>Prossima scadenza (manuale)</label>
+            <input type="date" id="inp-prossima-6" value="">
+          </div>
+          <div class="form-row">
+            <label>Note</label>
+            <textarea id="inp-note-6"></textarea>
+          </div>
+          <button class="btn-azione btn-salva" onclick="salvaModifica(6)">💾 Salva</button>
+          <button class="btn-azione btn-annulla-m" onclick="toggleForm(6)">Annulla</button>
+        </div>
+      </div>
+    </div><div class="card-attivita" id="card-7">
+      <div class="card-header" onclick="toggleCard(7)">
+        <span class="card-icona">☀️</span>
+        <span class="card-nome">Pulizia pannelli fotovoltaici</span>
+        <span class="badge-freq freq-1-anno">1× l'anno</span>
+        <span class="badge-owner owner-fabio">Fabio</span>
+        <span class="card-chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="info-grid">
+          <div class="info-box">
+            <div class="info-label">Ultima volta</div>
+            <div class="info-val">Mai</div>
+          </div>
+          <div class="info-box" style="">
+            <div class="info-label">Prossima scadenza</div>
+            <div class="info-val" style="">01/03/2027 </div>
+          </div>
+        </div>
+        
+        <button class="btn-azione btn-fatto" onclick="segnaFatto(7)">✅ Ho fatto!</button>
+        <button class="btn-azione btn-modifica" onclick="toggleForm(7)">✏️ Modifica</button>
+        <div class="form-modifica" id="form-7">
+          <div class="form-row">
+            <label>Assegna a</label>
+            <select id="sel-owner-7">
+              <option value="">— nessuno —</option>
+              <option value="Fabio" selected="">Fabio</option>
+              <option value="Luca">Luca</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>Frequenza</label>
+            <select id="sel-freq-7">
+              <option value="giornaliera">Giornaliera</option><option value="settimanale">Settimanale</option><option value="mensile">1× al mese</option><option value="1-anno" selected="">1× l'anno</option><option value="2-anno">2× l'anno</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>Prossima scadenza (manuale)</label>
+            <input type="date" id="inp-prossima-7" value="2027-03-01">
+          </div>
+          <div class="form-row">
+            <label>Note</label>
+            <textarea id="inp-note-7"></textarea>
+          </div>
+          <button class="btn-azione btn-salva" onclick="salvaModifica(7)">💾 Salva</button>
+          <button class="btn-azione btn-annulla-m" onclick="toggleForm(7)">Annulla</button>
+        </div>
+      </div>
+    </div><div class="card-attivita" id="card-8">
+      <div class="card-header" onclick="toggleCard(8)">
+        <span class="card-icona">🔧</span>
+        <span class="card-nome">Spurgo fossa biologica</span>
+        <span class="badge-freq freq-1-anno">1× l'anno</span>
+        <span class="badge-owner owner-nessuno">—</span>
+        <span class="card-chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="info-grid">
+          <div class="info-box">
+            <div class="info-label">Ultima volta</div>
+            <div class="info-val">Mai</div>
+          </div>
+          <div class="info-box" style="">
+            <div class="info-label">Prossima scadenza</div>
+            <div class="info-val" style="">— </div>
+          </div>
+        </div>
+        
+        <button class="btn-azione btn-fatto" onclick="segnaFatto(8)">✅ Ho fatto!</button>
+        <button class="btn-azione btn-modifica" onclick="toggleForm(8)">✏️ Modifica</button>
+        <div class="form-modifica" id="form-8">
+          <div class="form-row">
+            <label>Assegna a</label>
+            <select id="sel-owner-8">
+              <option value="">— nessuno —</option>
+              <option value="Fabio">Fabio</option>
+              <option value="Luca">Luca</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>Frequenza</label>
+            <select id="sel-freq-8">
+              <option value="giornaliera">Giornaliera</option><option value="settimanale">Settimanale</option><option value="mensile">1× al mese</option><option value="1-anno" selected="">1× l'anno</option><option value="2-anno">2× l'anno</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>Prossima scadenza (manuale)</label>
+            <input type="date" id="inp-prossima-8" value="">
+          </div>
+          <div class="form-row">
+            <label>Note</label>
+            <textarea id="inp-note-8"></textarea>
+          </div>
+          <button class="btn-azione btn-salva" onclick="salvaModifica(8)">💾 Salva</button>
+          <button class="btn-azione btn-annulla-m" onclick="toggleForm(8)">Annulla</button>
+        </div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- TAB CALENDARIO -->
+  <div id="tab-calendario" style="display:none">
+    <h2 class="titolo-sezione">📅 Calendario Lavori</h2>
+    <div class="calendario-mese">
+      <div class="cal-header">
+        <button class="cal-nav" onclick="cambioMese(-1)">‹</button>
+        <h3 id="cal-titolo-mese">—</h3>
+        <button class="cal-nav" onclick="cambioMese(+1)">›</button>
+      </div>
+      <div class="cal-grid" id="cal-giorni-settimana"></div>
+      <div class="cal-grid" id="cal-griglia"></div>
+    </div>
+    <div id="legenda-cal" style="margin-top:10px; font-size:.85rem; color:var(--grigio);">
+      I colori delle attività corrispondono al proprietario assegnato.
+    </div>
+  </div>
+
+  <!-- TAB STORICO -->
+  <div id="tab-storico" style="display:none">
+    <h2 class="titolo-sezione">📜 Storico Modifiche</h2>
+    <div id="lista-log"></div>
+  </div>
+
+  <!-- TAB CONDIVIDI -->
+  <div id="tab-condividi" style="display: block;">
+    <h2 class="titolo-sezione">📤 Condividi il File</h2>
+    <div class="sezione-esporta">
+      <div style="font-size:3rem;margin-bottom:12px">📱</div>
+      <h2>Invia il file aggiornato via WhatsApp</h2>
+      <p>
+        Clicca il pulsante qui sotto per scaricare una copia del file HTML con tutti i dati aggiornati. <br>
+        Poi inviala all'altro via WhatsApp come allegato. <br>
+        <strong>Il destinatario aprirà il file e vedrà tutte le modifiche.</strong>
+      </p>
+      <button class="btn-esporta" onclick="esportaHTML()">⬇️ Scarica File Aggiornato</button>
+      <p style="margin-top:18px;font-size:0.85rem;color:var(--grigio);">
+        Istruzioni WhatsApp: Allega → Documento → seleziona il file scaricato.
+      </p>
+    </div>
+  </div>
+</main>
+
+<script>
+const _DATI_ESPORTATI = {"attivita":[{"id":1,"nome":"Taglio erba zona comune","icona":"🌿","freq":"settimanale","owner":"Fabio","ultimaVolta":null,"prossima":"2026-04-25T00:00:00.000Z","note":""},{"id":2,"nome":"Potatura siepe zona comune","icona":"✂️","freq":"2-anno","owner":"","ultimaVolta":null,"prossima":null,"note":""},{"id":3,"nome":"Pulizia vialetto","icona":"🧹","freq":"settimanale","owner":"Fabio","ultimaVolta":null,"prossima":"2026-04-25T00:00:00.000Z","note":""},{"id":4,"nome":"Pulizia zona esterna davanti ringhiera","icona":"🚪","freq":"settimanale","owner":"Fabio","ultimaVolta":null,"prossima":"2026-04-25T00:00:00.000Z","note":""},{"id":5,"nome":"Potatura piante zona comune","icona":"🌳","freq":"1-anno","owner":"","ultimaVolta":null,"prossima":null,"note":""},{"id":6,"nome":"Innaffiatura zona comune","icona":"💧","freq":"giornaliera","owner":"","ultimaVolta":null,"prossima":null,"note":""},{"id":7,"nome":"Pulizia pannelli fotovoltaici","icona":"☀️","freq":"1-anno","owner":"Fabio","ultimaVolta":null,"prossima":"2027-03-01T00:00:00.000Z","note":""},{"id":8,"nome":"Spurgo fossa biologica","icona":"🔧","freq":"1-anno","owner":"","ultimaVolta":null,"prossima":null,"note":""}],"changelog":[{"tipo":"modifica","utente":"Fabio","attivita":"Pulizia zona esterna davanti ringhiera","dettaglio":"proprietario: \"—\" → \"Fabio\"; prossima scadenza impostata a 25/04/2026","data":"2026-04-20T13:32:14.724Z"},{"tipo":"modifica","utente":"Fabio","attivita":"Pulizia pannelli fotovoltaici","dettaglio":"proprietario: \"—\" → \"Fabio\"; prossima scadenza impostata a 01/03/2027","data":"2026-04-20T13:31:58.406Z"},{"tipo":"modifica","utente":"Fabio","attivita":"Pulizia vialetto","dettaglio":"proprietario: \"—\" → \"Fabio\"; prossima scadenza impostata a 25/04/2026","data":"2026-04-20T13:31:11.762Z"},{"tipo":"modifica","utente":"Fabio","attivita":"Taglio erba zona comune","dettaglio":"proprietario: \"—\" → \"Fabio\"; prossima scadenza impostata a 25/04/2026","data":"2026-04-20T13:30:43.538Z"},{"tipo":"modifica","utente":"Luca","attivita":"Pulizia pannelli fotovoltaici","dettaglio":"frequenza: \"2× l'anno\" → \"1× l'anno\"","data":"2026-04-20T13:23:15.219Z"}]};
+
+// ═══════════════════════════════════════════════════════
+//  DATI PREDEFINITI (sostituiti dai dati salvati se presenti)
+// ═══════════════════════════════════════════════════════
+const DATI_DEFAULT = {
+  attivita: [
+    { id:1, nome:"Taglio erba zona comune",                icona:"🌿", freq:"settimanale",  owner:"",       ultimaVolta:null, prossima:null, note:"" },
+    { id:2, nome:"Potatura siepe zona comune",             icona:"✂️",  freq:"2-anno",       owner:"",       ultimaVolta:null, prossima:null, note:"" },
+    { id:3, nome:"Pulizia vialetto",                       icona:"🧹", freq:"settimanale",  owner:"",       ultimaVolta:null, prossima:null, note:"" },
+    { id:4, nome:"Pulizia zona esterna davanti ringhiera", icona:"🚪", freq:"settimanale",  owner:"",       ultimaVolta:null, prossima:null, note:"" },
+    { id:5, nome:"Potatura piante zona comune",            icona:"🌳", freq:"1-anno",       owner:"",       ultimaVolta:null, prossima:null, note:"" },
+    { id:6, nome:"Innaffiatura zona comune",               icona:"💧", freq:"giornaliera",  owner:"",       ultimaVolta:null, prossima:null, note:"" },
+    { id:7, nome:"Pulizia pannelli fotovoltaici",          icona:"☀️",  freq:"2-anno",       owner:"",       ultimaVolta:null, prossima:null, note:"" },
+    { id:8, nome:"Spurgo fossa biologica",                 icona:"🔧", freq:"1-anno",       owner:"",       ultimaVolta:null, prossima:null, note:"" },
+  ],
+  changelog: []
+};
+
+const FREQ_ETICHETTE = {
+  "giornaliera": "Giornaliera",
+  "settimanale": "Settimanale",
+  "mensile":     "1× al mese",
+  "1-anno":      "1× l'anno",
+  "2-anno":      "2× l'anno"
+};
+
+const FREQ_GIORNI = {
+  "giornaliera": 1,
+  "settimanale": 7,
+  "mensile":     30,
+  "1-anno":      365,
+  "2-anno":      182
+};
+
+// ═══════════════════════════════════════════════════════
+//  STATO
+// ═══════════════════════════════════════════════════════
+let stato = JSON.parse(JSON.stringify(DATI_DEFAULT));
+let utenteCorrente = null;
+let meseCalendario = new Date();
+
+// Carica dati salvati nel localStorage
+function caricaDati() {
+  try {
+    const salvato = localStorage.getItem('casaNostraStato');
+    if (salvato) { stato = JSON.parse(salvato); return; }
+  } catch(e) {}
+  // Usa i dati esportati incorporati nel file
+  if (typeof _DATI_ESPORTATI !== 'undefined') stato = JSON.parse(JSON.stringify(_DATI_ESPORTATI));
+} catch(e) {}
+}
+
+function salvaDati() {
+  try { localStorage.setItem('casaNostraStato', JSON.stringify(stato)); } catch(e) {}
+}
+
+// ═══════════════════════════════════════════════════════
+//  GESTIONE UTENTE
+// ═══════════════════════════════════════════════════════
+function selezionaUtente(nome) {
+  utenteCorrente = nome;
+  document.getElementById('overlay-utente').style.display = 'none';
+  document.getElementById('badge-utente').textContent = '👤 ' + nome;
+  document.getElementById('badge-utente').style.background =
+    nome === 'Fabio' ? 'rgba(46,110,166,0.5)' : 'rgba(192,98,42,0.5)';
+}
+
+function cambiUtente() {
+  document.getElementById('overlay-utente').style.display = 'flex';
+}
+
+// ═══════════════════════════════════════════════════════
+//  TABS
+// ═══════════════════════════════════════════════════════
+function mostraTab(tab, btn) {
+  ['attivita','calendario','storico','condividi'].forEach(t => {
+    document.getElementById('tab-'+t).style.display = 'none';
+  });
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-'+tab).style.display = 'block';
+  btn.classList.add('active');
+  if (tab === 'calendario') disegnaCalendario();
+  if (tab === 'storico') renderStorico();
+}
+
+// ═══════════════════════════════════════════════════════
+//  RENDER ATTIVITÀ
+// ═══════════════════════════════════════════════════════
+function renderAttivita() {
+  const cont = document.getElementById('lista-attivita');
+  cont.innerHTML = '';
+  stato.attivita.forEach(a => {
+    const div = document.createElement('div');
+    div.className = 'card-attivita';
+    div.id = 'card-' + a.id;
+
+    const freqClass = 'freq-' + a.freq;
+    const ownerClass = a.owner ? 'owner-' + a.owner.toLowerCase() : 'owner-nessuno';
+    const ownerLabel = a.owner || '—';
+    const ultimaStr = a.ultimaVolta ? new Date(a.ultimaVolta).toLocaleDateString('it-IT') : 'Mai';
+    const prossimaStr = a.prossima ? new Date(a.prossima).toLocaleDateString('it-IT') : '—';
+    const scaduto = a.prossima && new Date(a.prossima) < new Date();
+
+    div.innerHTML = `
+      <div class="card-header" onclick="toggleCard(${a.id})">
+        <span class="card-icona">${a.icona}</span>
+        <span class="card-nome">${a.nome}</span>
+        <span class="badge-freq ${freqClass}">${FREQ_ETICHETTE[a.freq]}</span>
+        <span class="badge-owner ${ownerClass}">${ownerLabel}</span>
+        <span class="card-chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="info-grid">
+          <div class="info-box">
+            <div class="info-label">Ultima volta</div>
+            <div class="info-val">${ultimaStr}</div>
+          </div>
+          <div class="info-box" style="${scaduto ? 'background:#fee2e2' : ''}">
+            <div class="info-label">Prossima scadenza</div>
+            <div class="info-val" style="${scaduto ? 'color:#dc2626' : ''}">${prossimaStr} ${scaduto ? '⚠️' : ''}</div>
+          </div>
+        </div>
+        ${a.note ? `<div class="info-box" style="margin-bottom:16px"><div class="info-label">Note</div><div class="info-val" style="font-weight:400">${a.note}</div></div>` : ''}
+        <button class="btn-azione btn-fatto"   onclick="segnaFatto(${a.id})">✅ Ho fatto!</button>
+        <button class="btn-azione btn-modifica" onclick="toggleForm(${a.id})">✏️ Modifica</button>
+        <div class="form-modifica" id="form-${a.id}">
+          <div class="form-row">
+            <label>Assegna a</label>
+            <select id="sel-owner-${a.id}">
+              <option value="">— nessuno —</option>
+              <option value="Fabio" ${a.owner==='Fabio'?'selected':''}>Fabio</option>
+              <option value="Luca"  ${a.owner==='Luca' ?'selected':''}>Luca</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>Frequenza</label>
+            <select id="sel-freq-${a.id}">
+              ${Object.entries(FREQ_ETICHETTE).map(([k,v]) =>
+                `<option value="${k}" ${a.freq===k?'selected':''}>${v}</option>`
+              ).join('')}
+            </select>
+          </div>
+          <div class="form-row">
+            <label>Prossima scadenza (manuale)</label>
+            <input type="date" id="inp-prossima-${a.id}" value="${a.prossima ? a.prossima.split('T')[0] : ''}">
+          </div>
+          <div class="form-row">
+            <label>Note</label>
+            <textarea id="inp-note-${a.id}">${a.note||''}</textarea>
+          </div>
+          <button class="btn-azione btn-salva"     onclick="salvaModifica(${a.id})">💾 Salva</button>
+          <button class="btn-azione btn-annulla-m" onclick="toggleForm(${a.id})">Annulla</button>
+        </div>
+      </div>
+    `;
+    cont.appendChild(div);
+  });
+}
+
+function toggleCard(id) {
+  document.getElementById('card-'+id).classList.toggle('aperta');
+}
+
+function toggleForm(id) {
+  document.getElementById('form-'+id).classList.toggle('visibile');
+}
+
+// ═══════════════════════════════════════════════════════
+//  AZIONI
+// ═══════════════════════════════════════════════════════
+function segnaFatto(id) {
+  if (!utenteCorrente) { alert('Seleziona prima il tuo nome in alto!'); return; }
+  const a = stato.attivita.find(x => x.id === id);
+  if (!a) return;
+  const oggi = new Date();
+  a.ultimaVolta = oggi.toISOString();
+  const giorni = FREQ_GIORNI[a.freq] || 7;
+  const prox = new Date(oggi);
+  prox.setDate(prox.getDate() + giorni);
+  a.prossima = prox.toISOString();
+
+  aggiungiLog('fatto', utenteCorrente, a.nome, `Segnata come completata. Prossima: ${prox.toLocaleDateString('it-IT')}`);
+  salvaDati();
+  renderAttivita();
+}
+
+function salvaModifica(id) {
+  if (!utenteCorrente) { alert('Seleziona prima il tuo nome in alto!'); return; }
+  const a = stato.attivita.find(x => x.id === id);
+  if (!a) return;
+
+  const nuovoOwner = document.getElementById('sel-owner-'+id).value;
+  const nuovaFreq  = document.getElementById('sel-freq-'+id).value;
+  const nuovaPross = document.getElementById('inp-prossima-'+id).value;
+  const nuoveNote  = document.getElementById('inp-note-'+id).value;
+
+  const modifiche = [];
+  if (nuovoOwner !== a.owner) modifiche.push(`proprietario: "${a.owner||'—'}" → "${nuovoOwner||'—'}"`);
+  if (nuovaFreq  !== a.freq)  modifiche.push(`frequenza: "${FREQ_ETICHETTE[a.freq]}" → "${FREQ_ETICHETTE[nuovaFreq]}"`);
+  if (nuovaPross && nuovaPross !== (a.prossima ? a.prossima.split('T')[0] : '')) modifiche.push(`prossima scadenza impostata a ${new Date(nuovaPross).toLocaleDateString('it-IT')}`);
+
+  a.owner = nuovoOwner;
+  a.freq  = nuovaFreq;
+  a.note  = nuoveNote;
+  if (nuovaPross) a.prossima = new Date(nuovaPross).toISOString();
+
+  if (modifiche.length > 0)
+    aggiungiLog('modifica', utenteCorrente, a.nome, modifiche.join('; '));
+
+  salvaDati();
+  renderAttivita();
+  toggleForm(id);
+}
+
+// ═══════════════════════════════════════════════════════
+//  LOG / STORICO
+// ═══════════════════════════════════════════════════════
+function aggiungiLog(tipo, utente, attivita, dettaglio) {
+  stato.changelog.unshift({
+    tipo, utente, attivita, dettaglio,
+    data: new Date().toISOString()
+  });
+  if (stato.changelog.length > 200) stato.changelog = stato.changelog.slice(0, 200);
+}
+
+function renderStorico() {
+  const cont = document.getElementById('lista-log');
+  cont.innerHTML = '';
+  if (!stato.changelog.length) {
+    cont.innerHTML = '<div class="empty-state">📭 Nessuna modifica ancora registrata.</div>';
+    return;
+  }
+  stato.changelog.forEach(v => {
+    const data = new Date(v.data);
+    const dataStr = data.toLocaleDateString('it-IT') + ' ' + data.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
+    const icona = v.tipo === 'fatto' ? '✅' : '✏️';
+    const colore = v.utente === 'Fabio' ? 'var(--fabio-col)' : 'var(--luca-col)';
+    const div = document.createElement('div');
+    div.className = 'voce-log';
+    div.innerHTML = `
+      <span class="log-icona">${icona}</span>
+      <div class="log-testo">
+        <span class="log-utente" style="background:${colore}">${v.utente}</span>
+        <strong>${v.attivita}</strong>: ${v.dettaglio}
+        <div class="log-data">🕐 ${dataStr}</div>
+      </div>
+    `;
+    cont.appendChild(div);
+  });
+}
+
+// ═══════════════════════════════════════════════════════
+//  CALENDARIO
+// ═══════════════════════════════════════════════════════
+const MESI_IT = ['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'];
+const GG_IT  = ['Lun','Mar','Mer','Gio','Ven','Sab','Dom'];
+
+function cambioMese(delta) {
+  meseCalendario.setMonth(meseCalendario.getMonth() + delta);
+  disegnaCalendario();
+}
+
+function disegnaCalendario() {
+  const anno = meseCalendario.getFullYear();
+  const mese = meseCalendario.getMonth();
+  document.getElementById('cal-titolo-mese').textContent = MESI_IT[mese] + ' ' + anno;
+
+  const gg = document.getElementById('cal-giorni-settimana');
+  gg.innerHTML = GG_IT.map(g => `<div class="cal-dow">${g}</div>`).join('');
+
+  const griglia = document.getElementById('cal-griglia');
+  griglia.innerHTML = '';
+
+  const primo = new Date(anno, mese, 1);
+  const ultimo = new Date(anno, mese+1, 0);
+  const oggi = new Date(); oggi.setHours(0,0,0,0);
+
+  // offset lunedì = 0
+  let startGiorno = primo.getDay() - 1;
+  if (startGiorno < 0) startGiorno = 6;
+
+  // celle vuote prima
+  for (let i=0; i<startGiorno; i++) {
+    const d = document.createElement('div');
+    d.className = 'cal-day fuori-mese';
+    griglia.appendChild(d);
+  }
+
+  // raccoglie attività per questo mese
+  const eventiGiorno = {};
+  stato.attivita.forEach(a => {
+    if (!a.prossima) return;
+    const d = new Date(a.prossima); d.setHours(0,0,0,0);
+    if (d.getFullYear()===anno && d.getMonth()===mese) {
+      const k = d.getDate();
+      if (!eventiGiorno[k]) eventiGiorno[k] = [];
+      eventiGiorno[k].push(a);
+    }
+  });
+  // anche attività giornaliere / settimanali proiettate
+  stato.attivita.filter(a => ['giornaliera','settimanale'].includes(a.freq) && a.prossima).forEach(a => {
+    const giorni = FREQ_GIORNI[a.freq];
+    let cur = new Date(a.prossima); cur.setHours(0,0,0,0);
+    for (let i=0; i<60; i++) {
+      if (cur.getFullYear()===anno && cur.getMonth()===mese) {
+        const k = cur.getDate();
+        if (!eventiGiorno[k]) eventiGiorno[k] = [];
+        if (!eventiGiorno[k].find(x=>x.id===a.id)) eventiGiorno[k].push(a);
+      }
+      if (cur > new Date(anno, mese+1, 0)) break;
+      cur.setDate(cur.getDate() + giorni);
+    }
+  });
+
+  for (let g=1; g<=ultimo.getDate(); g++) {
+    const d = document.createElement('div');
+    const thisDate = new Date(anno, mese, g); thisDate.setHours(0,0,0,0);
+    d.className = 'cal-day' + (thisDate.getTime()===oggi.getTime() ? ' oggi' : '');
+    let html = `<div class="cal-num">${g}</div>`;
+    if (eventiGiorno[g]) {
+      eventiGiorno[g].slice(0,3).forEach(a => {
+        const col = a.owner==='Fabio' ? 'var(--fabio-col)' : a.owner==='Luca' ? 'var(--luca-col)' : 'var(--grigio)';
+        html += `<span class="cal-task-tag" style="background:${col}" title="${a.nome}">${a.icona} ${a.owner||'?'}</span>`;
+      });
+      if (eventiGiorno[g].length > 3)
+        html += `<span class="cal-task-tag" style="background:var(--grigio)">+${eventiGiorno[g].length-3}</span>`;
+    }
+    d.innerHTML = html;
+    griglia.appendChild(d);
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+//  ESPORTA HTML AGGIORNATO
+// ═══════════════════════════════════════════════════════
+function esportaHTML() {
+  // Legge il sorgente della pagina e sostituisce il blocco DATI_DEFAULT con i dati correnti
+  const statoJSON = JSON.stringify(stato).replace(/</g,'\\u003c').replace(/>/g,'\\u003e');
+  let sorgente = document.documentElement.outerHTML;
+  // Sostituisce il blocco dati iniziale con un auto-caricamento dei dati aggiornati
+  const marker = "// [DATI_EXPORT]";
+  const injection = `\n// [DATI_EXPORT]\nconst _DATI_ESPORTATI = ${statoJSON};\n`;
+  // Inserisce prima della funzione caricaDati
+  sorgente = sorgente.replace(
+    /function caricaDati\(\) \{[\s\S]*?\}/,
+    `function caricaDati() {
+  try {
+    const salvato = localStorage.getItem('casaNostraStato');
+    if (salvato) { stato = JSON.parse(salvato); return; }
+  } catch(e) {}
+  // Usa i dati esportati incorporati nel file
+  if (typeof _DATI_ESPORTATI !== 'undefined') stato = JSON.parse(JSON.stringify(_DATI_ESPORTATI));
+}`
+  );
+  // Aggiunge il blocco dati prima dello script principale
+  sorgente = sorgente.replace('<script>', `<script>\nconst _DATI_ESPORTATI = ${statoJSON};\n`);
+
+  const blob = new Blob([sorgente], {type:'text/html;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  const oggi = new Date().toISOString().slice(0,10);
+  a.download = `CasaNostra_${oggi}.html`;
+  a.click();
+  URL.revokeObjectURL(url);
+  aggiungiLog('modifica', utenteCorrente||'?', 'File', 'File esportato e condiviso');
+  salvaDati();
+}
+
+// ═══════════════════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════════════════
+caricaDati();
+// Se ci sono dati esportati incorporati e localStorage è vuoto, usa quelli
+if (typeof _DATI_ESPORTATI !== 'undefined') {
+  try {
+    if (!localStorage.getItem('casaNostraStato')) stato = JSON.parse(JSON.stringify(_DATI_ESPORTATI));
+  } catch(e) {}
+}
+renderAttivita();
+meseCalendario = new Date();
+</script>
+
+
+</body></html>
